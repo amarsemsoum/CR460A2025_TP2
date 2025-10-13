@@ -1,4 +1,4 @@
-name: 'Terraform'
+name: "Terraform"
 
 on:
   push:
@@ -12,11 +12,13 @@ permissions:
 
 jobs:
   terraform:
-    name: 'Terraform'
+    name: "Terraform"
     runs-on: ubuntu-latest
 
     env:
+      # Token HCP Terraform (TF Cloud) stocké comme secret GitHub
       TF_TOKEN_app_terraform_io: ${{ secrets.TF_GH_TOKEN }}
+      # Identifiants Azure (Service Principal) stockés comme secrets GitHub
       ARM_CLIENT_ID: ${{ secrets.ARM_CLIENT_ID }}
       ARM_CLIENT_SECRET: ${{ secrets.ARM_CLIENT_SECRET }}
       ARM_TENANT_ID: ${{ secrets.ARM_TENANT_ID }}
